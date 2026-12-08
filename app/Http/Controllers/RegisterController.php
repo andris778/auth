@@ -17,7 +17,7 @@ class RegisterController extends Controller
 
     public function store(Request $request)
     {
-        // 1. Veicam validāciju
+        // Veicam validāciju
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name'  => ['required', 'string', 'max:255'],
@@ -28,10 +28,10 @@ class RegisterController extends Controller
     
         $user = User::create($validated);
 
-        // 3. Ielogojam lietotāju sistēmā
+        // Ielogojam lietotāju sistēmā
         Auth::login($user);
 
-        // 4. Pārsūtām uz sākumlapu
+        // Pārsūtām uz sākumlapu
         return redirect('/');
     }
 }
